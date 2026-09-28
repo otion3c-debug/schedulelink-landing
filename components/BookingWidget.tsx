@@ -101,7 +101,12 @@ export default function BookingWidget({ slug }: { slug: string }) {
     setSubmitting(true);
     setErr(null);
     try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || user.timezone;
+      // The slot string comes from /public/availability, which expresses every
+      // slot in the HOST's timezone — so the booking must be stamped with the
+      // host's zone too. Sending the guest's browser zone here stored a
+      // host-local wall time under a guest-local label, shifting the appointment
+      // and the confirmation email by the offset between the two zones.
+      const tz = user.timezone;
       const res = await fetch(`${API_URL}/bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
