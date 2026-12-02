@@ -2,6 +2,7 @@
 import useSWR from "swr";
 import { useState } from "react";
 import { fetcher, api } from "@/lib/api";
+import OtionMeetLink from "./OtionMeetLink";
 
 export default function BookingsPage() {
   const [status, setStatus] = useState<string>("");
@@ -55,9 +56,12 @@ export default function BookingsPage() {
                   {b.status}
                 </div>
                 {b.status === "confirmed" && (
-                  <button onClick={() => cancel(b.id)} className="text-xs text-red-600 hover:underline mt-1">
-                    Cancel
-                  </button>
+                  <>
+                    <button onClick={() => cancel(b.id)} className="text-xs text-red-600 hover:underline mt-1">
+                      Cancel
+                    </button>
+                    <OtionMeetLink bookingId={b.id} existingLink={b.meeting_link} />
+                  </>
                 )}
               </div>
             </div>
